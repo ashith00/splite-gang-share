@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#f6f7f9" />
+    <title>Split Gang</title>
+    <style>
+      :root {
+        --primary: #4f46e5;
+        --primary-soft: #eef0ff;
+        --primary-text: #3730a3;
+        --bg: #f6f7f9;
+        --surface: #fff;
+        --surface-2: #f1f3f6;
+        --border: #e6e8ec;
+        --text: #111827;
+        --muted: #6b7280;
+        --pos: #0e9f6e;
+        --neg: #d9483b;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --primary: #8b93ff;
+          --primary-soft: #1f2140;
+          --primary-text: #c7cbff;
+          --bg: #0c0d11;
+          --surface: #15171d;
+          --surface-2: #1d2028;
+          --border: #272a34;
+          --text: #f3f4f6;
+          --muted: #9ca3af;
+          --pos: #3ccf96;
+          --neg: #f27a6e;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+      }
+      main {
+        max-width: 460px;
+        margin: 0 auto;
+        padding: 28px 16px 40px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 700;
+        font-size: 17px;
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 20px;
+      }
+      h1 {
+        font-size: 24px;
+        line-height: 1.25;
+        margin: 0 0 6px;
+        letter-spacing: -0.4px;
+      }
+      p {
+        margin: 0;
+      }
+      .muted {
+        color: var(--muted);
+      }
+      .pos {
+        color: var(--pos);
+      }
+      .neg {
+        color: var(--neg);
+      }
+      .big {
+        font-size: 30px;
+        font-weight: 700;
+        letter-spacing: -0.6px;
+        margin: 8px 0 4px;
+        font-variant-numeric: tabular-nums;
+      }
+      .code {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        background: var(--surface-2);
+        border-radius: 12px;
+        padding: 12px 14px;
+        margin: 16px 0;
+      }
+      .code b {
+        font-size: 24px;
+        letter-spacing: 4px;
+        font-variant-numeric: tabular-nums;
+      }
+      .btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 50px;
+        border-radius: 12px;
+        font-weight: 650;
+        font-size: 16px;
+        text-decoration: none;
+        border: none;
+        width: 100%;
+        cursor: pointer;
+        background: var(--primary);
+        color: #fff;
+      }
+      .btn + .btn {
+        margin-top: 10px;
+      }
+      .btn.secondary {
+        background: var(--primary-soft);
+        color: var(--primary-text);
+      }
+      .btn.pay {
+        background: var(--pos);
+      }
+      .status-icon {
+        width: 56px;
+        height: 56px;
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 14px;
+        background: color-mix(in srgb, var(--pos) 14%, var(--surface));
+        color: var(--pos);
+      }
+      .fields {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin-top: 16px;
+      }
+      .field {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        font-size: 14px;
+        font-weight: 600;
+      }
+      .field input {
+        height: 48px;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--text);
+        padding: 0 14px;
+        font: inherit;
+        font-weight: 400;
+        font-size: 16px;
+      }
+      .field input:focus {
+        outline: 2px solid var(--primary);
+        outline-offset: -1px;
+      }
+      .fields .btn {
+        margin-top: 4px;
+      }
+      a {
+        color: var(--primary);
+      }
+      .status-icon.info {
+        background: var(--primary-soft);
+        color: var(--primary);
+      }
+      .form-error {
+        margin-top: 12px;
+        color: var(--neg);
+        font-size: 14px;
+      }
+      button.btn:disabled {
+        opacity: 0.7;
+        cursor: default;
+      }
+      .status-icon.bad {
+        background: color-mix(in srgb, var(--neg) 14%, var(--surface));
+        color: var(--neg);
+      }
+      .card > .btn {
+        margin-top: 18px;
+      }
+      .link {
+        background: none;
+        border: none;
+        color: var(--primary);
+        font-weight: 600;
+        font-size: 14px;
+        cursor: pointer;
+        padding: 0;
+      }
+      .steps {
+        margin: 16px 0 0;
+        padding: 0;
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .steps li {
+        display: flex;
+        gap: 10px;
+      }
+      .steps span {
+        flex-shrink: 0;
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        background: var(--primary-soft);
+        color: var(--primary-text);
+        font-weight: 700;
+        font-size: 12px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .row {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 12px 0;
+        border-top: 1px solid var(--border);
+        font-size: 15px;
+      }
+      .rows {
+        margin: 14px 0;
+      }
+      .rows .row:first-child {
+        border-top: none;
+      }
+      small {
+        font-size: 13px;
+      }
+      footer {
+        text-align: center;
+        font-size: 13px;
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="brand">
+        <svg width="32" height="32" viewBox="0 0 512 512" aria-hidden="true">
+          <rect width="512" height="512" rx="120" fill="#5b3df5" />
+          <path d="M244 130 A126 126 0 0 0 244 382 Z" fill="#fff" />
+          <path d="M268 148 A126 126 0 0 1 268 400 Z" fill="#34e0b0" />
+        </svg>
+        Split Gang
+      </div>
+      <div id="app" class="card"><p class="muted">Loading…</p></div>
+      <footer>Split shared costs with your friends</footer>
+    </main>
+    <script>
+      // Filled in by scripts/build-share-page.mjs from the app's .env file.
+      const SUPABASE_URL = 'https://ejjlpraigcuwigaujher.supabase.co';
+      const SUPABASE_KEY = 'sb_publishable_gtF9zY9mbRW9ONbUDh5yzg_6Zy52Swc';
+      const BASE = location.href.split('?')[0].split('#')[0];
+      const APK_URL = new URL('SplitGang.apk', BASE).toString();
+      // The full app in the browser (works on iPhone, iPad and computers too).
+      const WEB_APP_URL = new URL('app/', BASE).toString();
+      const PACKAGE = 'com.splitegang.app';
+      const ua = navigator.userAgent;
+      const isAndroid = /android/i.test(ua);
+      const isIOS = /iphone|ipad|ipod/i.test(ua) || (/macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+      // Opened inside the installed web app (Android hands links on this site to it): stay in it.
+      const inInstalledApp = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+
+      const app = document.getElementById('app');
+      const params = new URLSearchParams(location.search);
+      const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+
+      function digits(cur) {
+        try {
+          return new Intl.NumberFormat('en', { style: 'currency', currency: cur }).resolvedOptions().maximumFractionDigits;
+        } catch (e) {
+          return 2;
+        }
+      }
+      function money(minor, cur) {
+        const v = minor / 10 ** digits(cur);
+        try {
+          return new Intl.NumberFormat(cur === 'INR' ? 'en-IN' : undefined, { style: 'currency', currency: cur, currencyDisplay: 'narrowSymbol' }).format(v);
+        } catch (e) {
+          return cur + ' ' + v.toFixed(2);
+        }
+      }
+      /** The same screen in the web app. */
+      function webAppLink(route) {
+        return WEB_APP_URL + '#/' + route;
+      }
+      // Android: opens the installed app, and Chrome falls back to the web app when it is not installed.
+      // Everywhere else (iPhone, computers) the web app opens directly.
+      function appLink(route) {
+        if (!isAndroid || inInstalledApp) return webAppLink(route);
+        return `intent://${route}#Intent;scheme=splitegang;package=${PACKAGE};S.browser_fallback_url=${encodeURIComponent(webAppLink(route))};end`;
+      }
+
+      function renderJoin(code) {
+        const clean = code.toUpperCase().replace(/[^A-Z0-9]/g, '');
+        app.innerHTML = `
+          <h1>You're invited to a group</h1>
+          <p class="muted">Join to see the group's expenses and split costs together. The group admin approves new members.</p>
+          <div class="code"><b>${esc(clean)}</b><button class="link" id="copy">Copy code</button></div>
+          <p class="muted" id="opening"><small>Opening Split Gang…</small></p>
+          ${
+            isAndroid
+              ? `<a class="btn" href="${esc(appLink('join/' + clean))}">Open in the app</a>
+                 <a class="btn secondary" href="${esc(webAppLink('join/' + clean))}">Continue in the browser</a>
+                 <p class="muted" style="margin-top:14px"><small>Want the Android app? <a href="${esc(APK_URL)}">Download it</a>, then open this link again.</small></p>`
+              : `<a class="btn" href="${esc(webAppLink('join/' + clean))}">Join in the browser</a>
+                 <p class="muted" style="margin-top:14px"><small>Split Gang runs in your browser on iPhone, iPad and computers. Sign in or create an account, then ask to join.</small></p>`
+          }
+        `;
+        document.getElementById('copy').onclick = () => navigator.clipboard?.writeText(clean).then(() => (document.getElementById('copy').textContent = 'Copied'));
+        // Open the app (or the web app) by itself, once per visit. The buttons above stay as a fallback.
+        const key = 'sg-join-opened-' + clean;
+        let opened = false;
+        try {
+          opened = sessionStorage.getItem(key) === '1';
+          sessionStorage.setItem(key, '1');
+        } catch (e) {
+          /* storage blocked */
+        }
+        if (!opened) setTimeout(() => location.replace(appLink('join/' + clean)), 400);
+        else document.getElementById('opening').hidden = true;
+      }
+
+      async function renderShare(token) {
+        let snap = null;
+        try {
+          const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/get_share`, {
+            method: 'POST',
+            headers: SUPABASE_KEY.startsWith('sb_')
+              ? { apikey: SUPABASE_KEY, 'Content-Type': 'application/json' }
+              : { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}`, 'Content-Type': 'application/json' },
+            body: JSON.stringify({ t: token }),
+          });
+          snap = res.ok ? await res.json() : null;
+        } catch (e) {
+          snap = null;
+        }
+        if (!snap) {
+          app.innerHTML = '<h1>Link not found</h1><p class="muted">This balance link has expired or is not valid. Ask for a new one.</p>';
+          return;
+        }
+        // totals: + means the viewer (snap.to) owes snap.from
+        const totals = Object.entries(snap.totals || {}).filter(([, v]) => v !== 0);
+        const owe = totals.filter(([, v]) => v > 0);
+        const owed = totals.filter(([, v]) => v < 0);
+        const fmt = (list) => list.map(([c, v]) => money(Math.abs(v), c)).join(' + ');
+        let head = `<p class="muted">Hi ${esc(snap.to)}, here is your balance with ${esc(snap.from)}</p>`;
+        if (owe.length) head += `<div class="big neg">You owe ${esc(fmt(owe))}</div>`;
+        if (owed.length) head += `<div class="big pos">${esc(snap.from)} owes you ${esc(fmt(owed))}</div>`;
+        if (!owe.length && !owed.length) head += '<div class="big">All settled up</div>';
+        const rows = (snap.lines || [])
+          .map(
+            (l) =>
+              `<div class="row"><span>${esc(l.group)}</span><b class="${l.owesYou ? 'neg' : 'pos'}">${l.owesYou ? 'you owe' : 'owes you'} ${esc(money(l.amount, l.currency))}</b></div>`,
+          )
+          .join('');
+        const inr = (snap.totals || {}).INR || 0;
+        let pay = '';
+        if (snap.upi && inr > 0) {
+          const am = (inr / 100).toFixed(2);
+          const link = `upi://pay?pa=${encodeURIComponent(snap.upi).replace(/%40/g, '@')}&pn=${encodeURIComponent(snap.from)}&am=${am}&cu=INR&tn=${encodeURIComponent('Split Gang')}`;
+          pay = `<a class="btn pay" href="${esc(link)}">Pay ${esc(money(inr, 'INR'))} with UPI</a>
+            <p class="muted" style="margin-top:10px"><small>UPI ID: <b>${esc(snap.upi)}</b></small></p>`;
+        }
+        const when = new Date(snap.createdAt).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
+        app.innerHTML = `${head}<div class="rows">${rows}</div>${pay}<p class="muted" style="margin-top:12px"><small>Balance as of ${esc(when)}.</small></p>`;
+      }
+
+      const TICK = '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
+      const CROSS = '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>';
+      const LOCK = '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+      const MAIL = '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>';
+      const openAppButton = (route = 'verified') => `<a class="btn" href="${esc(appLink(route))}">Open Split Gang</a>`;
+
+      function showVerified() {
+        app.innerHTML = `
+          <div class="status-icon">${TICK}</div>
+          <h1>Email verified</h1>
+          <p class="muted">Your Split Gang account is ready. Go back to the app to start splitting.</p>
+          ${openAppButton()}`;
+      }
+
+      function showExpired() {
+        app.innerHTML = `
+          <div class="status-icon bad">${CROSS}</div>
+          <h1>This link was already used</h1>
+          <p class="muted">If you tapped it before, your email is already verified: just open the app and sign in. Otherwise open the app and tap “Resend email” to get a new link.</p>
+          ${openAppButton()}`;
+      }
+
+      // Links from the verification email land here as ?confirm=<token hash>.
+      // Mail security scanners open every link in a mail before the person does, so the
+      // address is confirmed only when a person taps the button (scanners never do).
+      function renderConfirm(tokenHash) {
+        // Keep the one-time token out of the browser history.
+        history.replaceState(null, '', location.pathname + '?confirm=1');
+        app.innerHTML = `
+          <div class="status-icon info">${MAIL}</div>
+          <h1>Verify your email</h1>
+          <p class="muted">Tap the button to confirm your email address for Split Gang.</p>
+          <button class="btn" id="verify">Verify email</button>
+          <p class="form-error" id="verify-error" hidden></p>`;
+        const button = document.getElementById('verify');
+        button.onclick = async () => {
+          button.disabled = true;
+          button.textContent = 'Verifying…';
+          try {
+            const res = await fetch(`${SUPABASE_URL}/auth/v1/verify`, {
+              method: 'POST',
+              headers: { apikey: SUPABASE_KEY, 'Content-Type': 'application/json' },
+              body: JSON.stringify({ type: 'email', token_hash: tokenHash }),
+            });
+            // The response also carries a login session; this page never keeps it.
+            if (res.ok) return showVerified();
+            if (res.status === 403 || res.status === 400 || res.status === 422) return showExpired();
+            throw new Error('HTTP ' + res.status);
+          } catch (e) {
+            button.disabled = false;
+            button.textContent = 'Verify email';
+            const err = document.getElementById('verify-error');
+            err.textContent = 'Could not reach the server. Check your internet connection and try again.';
+            err.hidden = false;
+          }
+        };
+      }
+
+      // Links from the password reset email land here as ?reset=<token hash>. Like the verify page,
+      // nothing happens until the person submits the form, so mail scanners cannot use the link up.
+      function showResetExpired() {
+        app.innerHTML = `
+          <div class="status-icon bad">${CROSS}</div>
+          <h1>This reset link has expired</h1>
+          <p class="muted">The link was already used or is too old. Open Split Gang, tap “Forgot password?” and ask for a new one.</p>
+          ${openAppButton('groups')}`;
+      }
+
+      function renderReset(tokenHash) {
+        history.replaceState(null, '', location.pathname + '?reset=1');
+        app.innerHTML = `
+          <div class="status-icon info">${LOCK}</div>
+          <h1>Choose a new password</h1>
+          <p class="muted">Enter a new password for your Split Gang account.</p>
+          <form id="reset-form" class="fields">
+            <label class="field"><span>New password</span>
+              <input type="password" id="pw1" autocomplete="new-password" placeholder="At least 6 characters" required /></label>
+            <label class="field"><span>Repeat new password</span>
+              <input type="password" id="pw2" autocomplete="new-password" required /></label>
+            <p class="form-error" id="reset-error" hidden></p>
+            <button class="btn" id="reset-btn" type="submit">Save new password</button>
+          </form>`;
+        let accessToken = null;
+        const form = document.getElementById('reset-form');
+        const button = document.getElementById('reset-btn');
+        const err = document.getElementById('reset-error');
+        const fail = (msg) => {
+          err.textContent = msg;
+          err.hidden = false;
+          button.disabled = false;
+          button.textContent = 'Save new password';
+        };
+        form.onsubmit = async (e) => {
+          e.preventDefault();
+          err.hidden = true;
+          const pw = document.getElementById('pw1').value;
+          if (pw.length < 6) return fail('Use at least 6 characters.');
+          if (pw !== document.getElementById('pw2').value) return fail('The two passwords are not the same.');
+          button.disabled = true;
+          button.textContent = 'Saving…';
+          const headers = { apikey: SUPABASE_KEY, 'Content-Type': 'application/json' };
+          try {
+            if (!accessToken) {
+              const res = await fetch(`${SUPABASE_URL}/auth/v1/verify`, {
+                method: 'POST',
+                headers,
+                body: JSON.stringify({ type: 'recovery', token_hash: tokenHash }),
+              });
+              if (!res.ok) return showResetExpired();
+              accessToken = (await res.json()).access_token;
+              if (!accessToken) return showResetExpired();
+            }
+            const auth = { ...headers, Authorization: 'Bearer ' + accessToken };
+            const upd = await fetch(`${SUPABASE_URL}/auth/v1/user`, { method: 'PUT', headers: auth, body: JSON.stringify({ password: pw }) });
+            if (!upd.ok) {
+              const body = await upd.json().catch(() => ({}));
+              return fail(body.msg || body.message || 'Could not save the password. Try a different one.');
+            }
+            // This page never keeps the login: end the temporary session right away.
+            fetch(`${SUPABASE_URL}/auth/v1/logout?scope=local`, { method: 'POST', headers: auth }).catch(() => undefined);
+            accessToken = null;
+            app.innerHTML = `
+              <div class="status-icon">${TICK}</div>
+              <h1>Password changed</h1>
+              <p class="muted">Sign in to Split Gang with your new password.</p>
+              ${openAppButton('groups')}`;
+          } catch (e) {
+            fail('Could not reach the server. Check your internet connection and try again.');
+          }
+        };
+      }
+
+      // Older verification emails link straight to Supabase, which confirms the address
+      // and then sends the browser here with the result in the URL fragment.
+      function renderVerified() {
+        const hash = new URLSearchParams(location.hash.replace(/^#/, ''));
+        const query = new URLSearchParams(location.search);
+        const failed = hash.get('error') || query.get('error');
+        // Never leave login tokens in the address bar or browser history.
+        history.replaceState(null, '', location.pathname + '?verified=1');
+        if (failed) showExpired();
+        else showVerified();
+      }
+
+      function renderHome() {
+        app.innerHTML = `
+          <h1>Split shared costs, settle up with UPI</h1>
+          <p class="muted">Groups for trips, flats and friends. Free, no ads.</p>
+          <a class="btn" style="margin-top:18px" href="${esc(WEB_APP_URL)}">Open Split Gang in the browser</a>
+          ${isIOS ? '<p class="muted" style="margin-top:12px"><small>On iPhone, open it in Safari and use Share › Add to Home Screen to keep it like an app.</small></p>' : `<a class="btn secondary" href="${esc(APK_URL)}">Download for Android</a>`}
+        `;
+      }
+
+      if (params.get('confirm') && params.get('confirm') !== '1') renderConfirm(params.get('confirm'));
+      else if (params.get('confirm')) showExpired();
+      else if (params.get('reset') && params.get('reset') !== '1') renderReset(params.get('reset'));
+      else if (params.get('reset')) showResetExpired();
+      else if (params.get('verified')) renderVerified();
+      else if (params.get('join')) renderJoin(params.get('join'));
+      else if (params.get('s')) renderShare(params.get('s'));
+      else renderHome();
+    </script>
+  </body>
+</html>
